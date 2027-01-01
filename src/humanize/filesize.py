@@ -80,6 +80,9 @@ def naturalsize(
     Returns:
         str: Human readable representation of a filesize.
     """
+    if isinstance(value, bool):
+        raise TypeError("naturalsize() does not accept bool values")
+
     if gnu:
         suffix = suffixes["gnu"]
     elif binary:
